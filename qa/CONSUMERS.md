@@ -2,7 +2,7 @@
 
 `CONSUMER-EVIDENCE.json` preserves the historical Linux native preparation result
 from Codex 0.160.0. It establishes no public consumer acceptance. The current
-0.9.0 delivery uses independently reviewed AGF main integration: local checks,
+0.10.0 delivery uses independently reviewed AGF main integration: local checks,
 submission, approval, molecule finish, then origin-main push. No release branch
 or pull request is required. Public installation acceptance remains separately
 tracked by **Verify public skills installation and native Agent Plugins loading
@@ -19,13 +19,13 @@ environment. A different mask requires a fresh checkout under `022` before QA.
 
 From this QA tree, supply the complete committed generated destination and exact
 commit. The independently reviewed immutable payload candidate digest is
-`b3ee7d16f0439ed2e36f0d198cad21986e7f2709104e5eba1f43fb3622ea4727`.
+`ae2e43240d45f36066b1c892aae35bba682295f719e1f40f7bb1bd49fd032440`.
 
 ```sh
 umask 022
 uv run --locked python qa/check_consumers.py \
   --staged /path/to/committed-destination --commit EXACT_COMMITTED_SHA \
-  --candidate-digest b3ee7d16f0439ed2e36f0d198cad21986e7f2709104e5eba1f43fb3622ea4727 \
+  --candidate-digest ae2e43240d45f36066b1c892aae35bba682295f719e1f40f7bb1bd49fd032440 \
   --output /tmp/local-consumers.json
 ```
 
@@ -59,7 +59,7 @@ coordinator verifies origin main. Substitute the actual publicly fetched main SH
 ```sh
 umask 022
 uv run --locked python qa/check_consumers.py --commit PUBLIC_MAIN_SHA \
-  --candidate-digest b3ee7d16f0439ed2e36f0d198cad21986e7f2709104e5eba1f43fb3622ea4727 \
+  --candidate-digest ae2e43240d45f36066b1c892aae35bba682295f719e1f40f7bb1bd49fd032440 \
   --output /tmp/public-consumers.json
 ```
 
@@ -68,7 +68,7 @@ SHA and validates the complete immutable inventory/receipt before invoking the
 remote-source CLI matrix and native adapter. Failure exits nonzero without a
 success report. Local preparation always records `publicAcceptance: pending`.
 Public reports pin actual destination SHA, source/compiler identity, release/pack
-0.9.0, candidate digest and payload digest; they authorize no ownership change.
+0.10.0, candidate digest and payload digest; they authorize no ownership change.
 The coordinator records actual AGF review gate, approved reviewer, merger, closed
 molecule and public-main readback separately from immutable payload provenance.
 QA revisions require separately reviewed exact path/hash/mode inventories. The
